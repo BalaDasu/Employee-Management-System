@@ -1,0 +1,15 @@
+.toast-center-center {
+  top: 50% !important;
+  left: 50% !important;
+  transform: translate(-50%, -50%) !important;
+  position: fixed !important;
+}
+
+.toast-center-center .ngx-toastr {
+  width: 500px !important;
+  height: 100px !important;
+  font-size: 20px !important;
+  padding: 25px !important;
+  border-radius: 12px !important;
+  text-align: center;
+}

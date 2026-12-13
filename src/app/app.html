@@ -1,0 +1,23 @@
+<div class="navbar" *ngIf="showNavbar">
+
+  <div class="logo">
+    Employee Management System
+  </div>
+
+  <div class="menu">
+    <a routerLink="/dashboard">🏠 Dashboard</a>
+
+    <a routerLink="/list-employees">👥 Employees</a>
+
+    <a routerLink="/create-employee">➕ Add Employee</a>
+
+    <a routerLink="/reports">📊 Reports</a>
+
+    <button class="logout-btn" (click)="logout()">
+      🚪 Logout
+    </button>
+  </div>
+
+</div>
+
+<router-outlet></router-outlet>

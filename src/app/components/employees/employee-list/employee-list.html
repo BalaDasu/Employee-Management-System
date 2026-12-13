@@ -1,0 +1,81 @@
+<div class="page-wrap">
+  <div class="header">
+    <div>
+      <h1>Employee List</h1>
+    </div>
+    <!-- <button class="btn-add">+ Add Employee</button> -->
+  </div>
+
+  <div class="card">
+    <div class="toolbar">
+      <div class="search-box">
+       <input type="text" placeholder="Search by name, code, email..."
+        [(ngModel)]="searchText" name="searchText" (input)="filterEmployees()"/>
+      </div>
+      <select class="filter" [(ngModel)]="selectedDept" name="selectedDept" (change)="filterEmployees()">
+        <option>All Departments</option>
+        <option>IT</option>
+        <option>HR</option>
+        <option>Finance</option>
+      </select>
+      <button class="btn-export" (click)="exportToExcel()">
+      Export Excel
+      </button>
+      <button class="btn-export" (click)="exportToPDF()">
+      Export PDF
+      </button>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th (click)="sortBy('name')" style="cursor:pointer"> Employee ↕</th>
+            <th>Code</th>
+            <th (click)="sortBy('department')" style="cursor:pointer"> Department ↕</th>
+            <th>Phone</th>
+            <th (click)="sortBy('salary')" style="cursor:pointer"> Salary ↕</th>
+            <th>Joining</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <!-- Nee *ngFor ikkada -->
+          <tr *ngFor="let emp of filteredEmployees">
+            <td>
+              <div class="emp-cell">
+                <div class="avatar">{{ emp.name.charAt(0) }}</div>
+                <div>
+                  <b>{{ emp.name }}</b>
+                  <span>{{ emp.email }}</span>
+                </div>
+              </div>
+            </td>
+            <td><span class="code-badge">{{ emp.employeeCode }}</span></td>
+            <td><span class="dept-badge">{{ emp.department }}</span></td>
+            <td>{{ emp.phone }}</td>
+            <td><b> {{ emp.salary | currency:'INR':'symbol':'1.0-0'}}</b></td>
+            <td>{{ emp.dateOfJoining | date:'dd MMM yyyy' }}</td>
+            <td>
+              <button class="btn-icon view" [routerLink]="['/employee', emp.id]">👁️</button>
+            <button class="btn-icon edit" (click)="editEmployee(emp)">✏️</button>
+            <button class="btn-icon delete" (click)="deleteEmployee(emp.id)">🗑️</button>
+          </td>
+            
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="footer">
+      <p>Showing 1 to 10 of 25 employees</p>
+      <div class="pagination">
+        <button>‹</button>
+        <button class="active">1</button>
+        <button>2</button>
+        <button>3</button>
+        <button>›</button>
+      </div>
+    </div>
+  </div>
+</div>

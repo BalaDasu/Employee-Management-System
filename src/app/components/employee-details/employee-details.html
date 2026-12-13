@@ -1,0 +1,47 @@
+<div class="details-container" *ngIf="employee">
+
+  <div class="details-card">
+
+    <h2>Employee Details</h2>
+
+    <div class="row">
+      <span class="label">Employee Code</span>
+      <span>{{ employee.employeeCode }}</span>
+    </div>
+
+    <div class="row">
+      <span class="label">Name</span>
+      <span>{{ employee.name }}</span>
+    </div>
+
+    <div class="row">
+      <span class="label">Email</span>
+      <span>{{ employee.email }}</span>
+    </div>
+
+    <div class="row">
+      <span class="label">Department</span>
+      <span>{{ employee.department }}</span>
+    </div>
+
+    <div class="row">
+      <span class="label">Phone</span>
+      <span>{{ employee.phone }}</span>
+    </div>
+
+    <div class="row">
+      <span class="label">Salary</span>
+      <span>₹ {{ employee.salary | number }}</span>
+    </div>
+
+    <button class="btn-back" (click)="back()">
+      ← Back to Employees
+    </button>
+
+  </div>
+
+</div>
+
+<div *ngIf="!employee">
+  <h2>Loading Employee...</h2>
+</div>

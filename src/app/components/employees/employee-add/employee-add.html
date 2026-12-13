@@ -1,0 +1,63 @@
+<div class="page-wrap">
+  <div class="header">
+    <div>
+     
+    </div>
+   
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+    <div class="form-grid">
+      <div class="field">
+        <label>Employee Code *</label>
+        <input type="text" placeholder="Ex: EMP001"
+               [(ngModel)]="employee.employeeCode" name="employeeCode" >
+      </div>
+
+      <div class="field">
+        <label>Name *</label>
+        <input type="text" placeholder="Enter full name"
+               [(ngModel)]="employee.name" name="name">
+      </div>
+
+      <div class="field">
+        <label>Email *</label>
+        <input type="text" placeholder="name@company.com"
+               [(ngModel)]="employee.email" name="email">
+      </div>
+
+      <div class="field">
+        <label>Department *</label>
+        <input type="text" placeholder="Ex: IT, HR, Finance"
+               [(ngModel)]="employee.department" name="department">
+      </div>
+
+      <div class="field">
+        <label>Phone</label>
+        <input type="number" placeholder="+91 98765 43210"
+               [(ngModel)]="employee.phone" name="phone">
+      </div>
+
+      <div class="field">
+        <label>Salary</label>
+        <input type="number" placeholder="₹ 50,000"
+               [(ngModel)]="employee.salary" name="salary">
+      </div>
+
+      <div class="field full">
+        <label>Date Of Joining</label>
+        <input type="date"
+               [(ngModel)]="employee.dateOfJoining" name="dateOfJoining">
+      </div>
+
+      <div class="actions full">
+        <button type="button" class="btn-cancel" (click)="cancel()">Cancel</button>
+        <button (click)="saveEmployee()" class="btn-save">
+          Save Employee →
+        </button>
+        
+      </div>
+    </div>
+  </div>
+</div>

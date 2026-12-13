@@ -1,0 +1,104 @@
+* { font-family: 'Segoe UI', sans-serif; box-sizing: border-box; }
+
+.page-wrap { min-height: 100vh; background: #f0f2f8; padding: 30px 20px; }
+
+.header {
+  max-width: 1100px; margin: 0 auto 20px;
+  display: flex; justify-content: space-between; align-items: center;
+}
+.header h1 { font-size: 28px; margin: 0; color: #1a1a2e; }
+.header p { color: #777; margin: 5px 0 0; }
+.btn-add {
+  background: #6c5ce7; color: #fff; border: none;
+  padding: 12px 22px; border-radius: 10px;
+  font-weight: 600; cursor: pointer;
+  box-shadow: 0 5px 15px rgba(108,92,231,0.35);
+}
+
+.card {
+  max-width: 1100px; margin: 0 auto; background: #fff;
+  border-radius: 16px; box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+  overflow: hidden;
+}
+
+.toolbar {
+  display: flex; gap: 12px; padding: 20px;
+  border-bottom: 1px solid #eee;
+}
+.search-box {
+  flex: 1; display: flex; align-items: center; gap: 8px;
+  background: #f8f9ff; border: 1.5px solid #e8e8e8;
+  border-radius: 10px; padding: 0 14px;
+}
+.search-box input { border: none; outline: none; background: transparent; padding: 12px 0; width: 100%; }
+.filter { padding: 0 14px; border: 1.5px solid #e8e8e8; border-radius: 10px; outline: none; background: #fff; }
+
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; min-width: 800px; }
+thead th {
+  text-align: left; padding: 14px 20px; font-size: 12px;
+  text-transform: uppercase; letter-spacing: 0.5px;
+  color: #888; background: #f8f9ff; border-bottom: 1px solid #eee;
+}
+tbody td { padding: 16px 20px; border-bottom: 1px solid #f2f2f2; font-size: 14px; }
+tbody tr:hover { background: #fcfcff; }
+
+.emp-cell { display: flex; gap: 12px; align-items: center; }
+.avatar {
+  width: 42px; height: 42px; border-radius: 50%;
+  background: #e8e3ff; color: #6c5ce7;
+  display: grid; place-items: center;
+  font-weight: 700; font-size: 16px; flex-shrink: 0;
+}
+.emp-cell b { display: block; }
+.emp-cell span { color: #888; font-size: 12px; }
+
+.code-badge {
+  background: #f0f0f0; padding: 5px 10px;
+  border-radius: 6px; font-weight: 600; font-size: 12px;
+}
+.dept-badge {
+  background: #e8f8f0; color: #0a9d5e; padding: 5px 12px;
+  border-radius: 20px; font-weight: 600; font-size: 12px;
+}
+
+.btn-icon {
+  width: 32px; height: 32px; border: none; border-radius: 8px;
+  cursor: pointer; margin-right: 6px; font-size: 14px;
+}
+.btn-icon.view {
+  background: #dbeafe;
+  color: #2563eb;
+}
+
+.btn-icon.edit {
+  background: #fef3c7;
+  color: #d97706;
+}
+
+.btn-icon.delete {
+  background: #fee2e2;
+  color: #dc2626;
+}
+.footer {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 16px 20px; color: #888; font-size: 13px;
+}
+.pagination button {
+  width: 32px; height: 32px; border: 1px solid #eee;
+  background: #fff; border-radius: 8px; cursor: pointer; margin-left: 4px;
+}
+.pagination button.active { background: #6c5ce7; color: #fff; border-color: #6c5ce7; }
+
+@media (max-width: 600px) {
+  .header { flex-direction: column; align-items: flex-start; gap: 12px; }
+  .toolbar { flex-direction: column; }
+  .footer { flex-direction: column; gap: 10px; }
+}
+.btn-icon {
+  transition: all 0.3s ease;
+}
+
+.btn-icon:hover {
+  transform: scale(1.1);
+}

@@ -1,0 +1,37 @@
+@if(isLoading){
+
+<h2>Loading Reports...Again click the reports link</h2>
+
+}
+@else {
+
+<div class="reports">
+
+  <div class="card">
+    <h3>Total Employees</h3>
+    <h1>{{ totalEmployees }}</h1>
+  </div>
+
+  <div class="card">
+    <h3>Total Salary</h3>
+    <h1>{{ totalSalary | currency:'INR' }}</h1>
+  </div>
+
+  <div class="card">
+    <h3>Highest Salary</h3>
+    <h1>{{ highestSalary | currency:'INR' }}</h1>
+  </div>
+
+  <div class="card">
+    <h3>Lowest Salary</h3>
+    <h1>{{ lowestSalary | currency:'INR' }}</h1>
+  </div>
+
+  <div class="card">
+    <h3>Average Salary</h3>
+    <h1>{{ averageSalary | currency:'INR' }}</h1>
+  </div>
+
+</div>
+
+}

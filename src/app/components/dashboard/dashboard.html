@@ -1,0 +1,41 @@
+@if(isLoading){
+
+<h2>Loading Dashboard... / Select the Dashboard link</h2>
+
+}
+@else {
+
+<div class="dashboard">
+
+  <div class="card">
+    <h3>Total Employees</h3>
+    <h1>{{ totalEmployees }}</h1>
+  </div>
+
+  <div class="card">
+    <h3>IT Employees</h3>
+    <h1>{{ itEmployees }}</h1>
+  </div>
+
+  <div class="card">
+    <h3>HR Employees</h3>
+    <h1>{{ hrEmployees }}</h1>
+  </div>
+
+  <div class="card">
+    <h3>Finance Employees</h3>
+    <h1>{{ financeEmployees }}</h1>
+  </div>
+
+  <div style="width:700px;margin-top:30px;">
+  <canvas
+    baseChart
+    [data]="barChartData"
+    [options]="barChartOptions"
+    [type]="'bar'">
+  </canvas>
+</div>
+
+</div>
+
+}
