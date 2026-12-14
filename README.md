@@ -1,59 +1,54 @@
-# EmployeeManagementUI
+# Employee Management System
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.2.17.
+Employee Management System developed using Angular 21, ASP.NET Core Web API, and SQL Server.
 
-## Development server
+## Features
 
-To start a local development server, run:
+- Login & Logout
+- Route Guard Authentication
+- Employee CRUD Operations
+- Search & Filter
+- Dashboard Analytics
+- Reports Module
+- Employee Details Page
+- Excel Export
+- PDF Export
+- Chart.js Dashboard
+- Toastr Notifications
 
-```bash
-ng serve
-```
+## Technologies Used
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+- Angular 21
+- TypeScript
+- ASP.NET Core Web API
+- SQL Server
+- RxJS
+- Chart.js
+- GitHub
 
-## Code scaffolding
+## Modules
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+- Login & Logout
+- Dashboard
+- Employee Management
+- Reports
+- Employee Details
+- Excel Export
+- PDF Export
 
-```bash
-ng generate component component-name
-```
+## Login Page
+<img width="672" height="582" alt="image" src="https://github.com/user-attachments/assets/52247683-6c73-450f-beb2-cbe89dcb4cfb" />
+## DashBoard
+<img width="1917" height="900" alt="image" src="https://github.com/user-attachments/assets/3c18cf4c-8795-4931-b50e-b77dbb735d76" />
+## Employee List
+<img width="1872" height="902" alt="image" src="https://github.com/user-attachments/assets/86e07cf4-1099-46be-bbd8-7f414912bc5e" />
+## Employee Creation
+<img width="1886" height="926" alt="image" src="https://github.com/user-attachments/assets/2181b759-194a-431f-92b7-f518329408c7" />
+## Reports
+<img width="1896" height="912" alt="image" src="https://github.com/user-attachments/assets/40f1478a-e39b-4176-a09e-1b9b3ca31310" />
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
 
-```bash
-ng generate --help
-```
 
-## Building
 
-To build the project run:
 
-```bash
-ng build
-```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
