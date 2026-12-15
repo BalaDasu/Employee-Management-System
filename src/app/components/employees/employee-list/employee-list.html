@@ -58,8 +58,8 @@
             <td>{{ emp.dateOfJoining | date:'dd MMM yyyy' }}</td>
             <td>
               <button class="btn-icon view" [routerLink]="['/employee', emp.id]">👁️</button>
-            <button class="btn-icon edit" (click)="editEmployee(emp)">✏️</button>
-            <button class="btn-icon delete" (click)="deleteEmployee(emp.id)">🗑️</button>
+            <button *ngIf="canEditEmployees" class="btn-icon edit" (click)="editEmployee(emp)">✏️</button>
+            <button *ngIf="canDeleteEmployees" class="btn-icon delete" (click)="deleteEmployee(emp.id)">🗑️</button>
           </td>
             
           </tr>

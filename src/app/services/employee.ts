@@ -1,6 +1,7 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { BehaviorSubject,Subject } from 'rxjs';
+import { API_BASE_URL } from './api-base';
 
 
 @Injectable({
@@ -10,7 +11,7 @@ import { BehaviorSubject,Subject } from 'rxjs';
 
 export class EmployeeService {
 
-  apiUrl = 'https://localhost:7286/api/employee';
+  apiUrl = `${API_BASE_URL}/employee`;
 
   // Share selected employee between components
   private selectedEmployeeSubject =
@@ -40,6 +41,14 @@ export class EmployeeService {
 
   getEmployees() {
     return this.http.get<any[]>(this.apiUrl);
+  }
+
+  getEmployee(id: number) {
+    return this.http.get<any>(`${this.apiUrl}/${id}`);
+  }
+
+  getMyProfile() {
+    return this.http.get<any>(`${this.apiUrl}/me`);
   }
 
   addEmployee(employee: any) {

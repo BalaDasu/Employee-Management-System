@@ -5,13 +5,15 @@
   </div>
 
   <div class="menu">
-    <a routerLink="/dashboard">🏠 Dashboard</a>
+    <a *ngIf="role" routerLink="/dashboard">🏠 Dashboard</a>
 
-    <a routerLink="/list-employees">👥 Employees</a>
+    <a *ngIf="role === 'Admin' || role === 'HR' || role === 'Manager'" routerLink="/list-employees">👥 Employees</a>
 
-    <a routerLink="/create-employee">➕ Add Employee</a>
+    <a *ngIf="role === 'Admin' || role === 'HR'" routerLink="/create-employee">➕ Add Employee</a>
 
-    <a routerLink="/reports">📊 Reports</a>
+    <a *ngIf="role === 'Admin' || role === 'HR' || role === 'Manager'" routerLink="/reports">📊 Reports</a>
+
+    <a *ngIf="role === 'Employee'" routerLink="/my-profile">👤 My Profile</a>
 
     <button class="logout-btn" (click)="logout()">
       🚪 Logout

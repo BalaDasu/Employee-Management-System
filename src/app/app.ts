@@ -2,6 +2,8 @@ import { Component } from '@angular/core';
 // import { Router, RouterLink, RouterOutlet } from '@angular/router';
 import { NavigationEnd, Router, RouterLink, RouterOutlet } from '@angular/router';
 import { CommonModule } from '@angular/common';
+import { getCurrentRole, Role } from './auth';
+import { AuthService } from './services/auth';
 
 @Component({
   selector: 'app-root',
@@ -16,24 +18,27 @@ import { CommonModule } from '@angular/common';
 })
 export class App {
 
-  showNavbar = true;
-  constructor(private router: Router) {
+  showNavbar = false;
+  role: Role | null = getCurrentRole();
+
+  constructor(
+    private router: Router,
+    private authService: AuthService
+  ) {
     this.router.events.subscribe(event => {
-
-    if (event instanceof NavigationEnd) {
-
-      this.showNavbar =
-        event.url !== '/login';
-    }
-
-  });
+      if (event instanceof NavigationEnd) {
+        this.role = getCurrentRole();
+        this.showNavbar =
+          this.role !== null &&
+          event.urlAfterRedirects.split('?')[0] !== '/login';
+      }
+    });
   }
 
   logout() {
-
-    localStorage.removeItem('isLoggedIn');
-
+    this.authService.logout();
+    this.role = null;
+    this.showNavbar = false;
     this.router.navigate(['/login']);
   }
-
 }

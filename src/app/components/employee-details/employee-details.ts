@@ -25,24 +25,28 @@ export class EmployeeDetails implements OnInit {
   ) {}
 
   ngOnInit(): void {
+  const request = this.route.snapshot.data['ownProfile']
+    ? this.employeeService.getMyProfile()
+    : this.employeeService.getEmployee(
+        Number(this.route.snapshot.paramMap.get('id'))
+      );
 
-    const id = Number(this.route.snapshot.paramMap.get('id'));
-
-    this.employeeService.getEmployees()
-      .subscribe((data: any[]) => {
-
-        console.log('Route ID:', id);
-        console.log('Employees:', data);
-
-        //this.employee = data.find(x => x.id === id);
-        this.employee = data.find(x => Number(x.id) === Number(id));
-        console.log('Found Employee:', this.employee);
-
-        this.cdr.detectChanges();
-
-      });
+  request.subscribe({
+    next: employee => {
+      this.employee = employee;
+      this.cdr.detectChanges();
+    },
+    error: error => {
+      console.error('Error loading employee details', error);
+    }
+  });
   }
+
   back() {
-  this.router.navigate(['/list-employees']);
+  this.router.navigate(
+    this.route.snapshot.data['ownProfile']
+      ? ['/dashboard']
+      : ['/list-employees']
+  );
 }
 }

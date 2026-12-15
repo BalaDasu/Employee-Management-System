@@ -9,6 +9,7 @@ import { FormsModule } from '@angular/forms';
 import { ChangeDetectorRef } from '@angular/core';
 import { ToastrService } from 'ngx-toastr';
 import { RouterLink } from '@angular/router';
+import { getCurrentRole } from '../../../auth';
 
 imports: [
   CommonModule,
@@ -25,6 +26,9 @@ imports: [
 })
 export class EmployeeList implements OnInit {
 
+  role = getCurrentRole();
+  canEditEmployees = this.role === 'Admin' || this.role === 'HR';
+  canDeleteEmployees = this.role === 'Admin';
   employees: any[] = [];
   filteredEmployees: any[] = [];  
   searchText: string = '';
@@ -87,6 +91,10 @@ export class EmployeeList implements OnInit {
   }
   
 deleteEmployee(id: number) {
+  if (!this.canDeleteEmployees) {
+    this.toastr.error('You do not have permission to delete employees.', 'Access denied');
+    return;
+  }
 
   if (confirm('Are you sure you want to delete this employee?')) {
 
@@ -122,6 +130,11 @@ deleteEmployee(id: number) {
 
 //edit code
   editEmployee(emp: any) {
+  if (!this.canEditEmployees) {
+    this.toastr.error('You do not have permission to edit employees.', 'Access denied');
+    return;
+  }
+
   console.log('Selected Employee:', emp);
   // setTimeout(() => {
      this.employeeService.setSelectedEmployee(emp);

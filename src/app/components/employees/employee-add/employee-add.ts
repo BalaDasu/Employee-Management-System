@@ -142,7 +142,11 @@ if (joiningDate > today) {
 
           console.log(response);
 
-          this.toastr.success('Employee Updated Successfully','Success');
+          this.toastr.success(
+            'Employee Updated Successfully',
+            'Success',
+            { positionClass: 'toast-top-right', timeOut: 2000 }
+          );
            this.employeeService.clearSelectedEmployee();
 
           setTimeout(() => {

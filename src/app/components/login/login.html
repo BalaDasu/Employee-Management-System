@@ -18,8 +18,8 @@
       placeholder="Enter Password"
       [(ngModel)]="password">
 
-    <button (click)="login()">
-      Login
+    <button (click)="login()" [disabled]="isSubmitting">
+      {{ isSubmitting ? 'Signing in…' : 'Login' }}
     </button>
 
   </div>

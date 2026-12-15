@@ -11,17 +11,20 @@ export const routes: Routes = [
   {
     path: 'dashboard',
     component: Dashboard,
-    canActivate: [authGuard]
+    canActivate: [authGuard],
+    data: { roles: ['Admin', 'HR', 'Manager', 'Employee'] }
   },  
   {
     path: 'create-employee',
     component: EmployeeAdd,
-    canActivate: [authGuard]
+    canActivate: [authGuard],
+    data: { roles: ['Admin', 'HR'] }
   },
   {
     path: 'list-employees',
     component: EmployeeList,
-    canActivate: [authGuard]
+    canActivate: [authGuard],
+    data: { roles: ['Admin', 'HR', 'Manager'] }
   },
   {
     path: '',
@@ -35,12 +38,20 @@ export const routes: Routes = [
 {
   path: 'reports',
   component: Reports,
-  canActivate: [authGuard]
+  canActivate: [authGuard],
+  data: { roles: ['Admin', 'HR', 'Manager'] }
 },
 {
   path: 'employee/:id',
   component: EmployeeDetails,
-  canActivate: [authGuard]
+  canActivate: [authGuard],
+  data: { roles: ['Admin', 'HR', 'Manager'] }
+},
+{
+  path: 'my-profile',
+  component: EmployeeDetails,
+  canActivate: [authGuard],
+  data: { roles: ['Employee'], ownProfile: true }
 },
 
   
