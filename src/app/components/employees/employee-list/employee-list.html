@@ -40,8 +40,7 @@
           </tr>
         </thead>
         <tbody>
-          <!-- Nee *ngFor ikkada -->
-          <tr *ngFor="let emp of filteredEmployees">
+          <tr *ngFor="let emp of paginatedEmployees">
             <td>
               <div class="emp-cell">
                 <div class="avatar">{{ emp.name.charAt(0) }}</div>
@@ -68,13 +67,21 @@
     </div>
 
     <div class="footer">
-      <p>Showing 1 to 10 of 25 employees</p>
+      <p>Showing {{ firstItemIndex }} to {{ lastItemIndex }} of {{ filteredEmployees.length }} employees</p>
       <div class="pagination">
-        <button>‹</button>
-        <button class="active">1</button>
-        <button>2</button>
-        <button>3</button>
-        <button>›</button>
+        <button
+          aria-label="Previous page"
+          [disabled]="currentPage === 1"
+          (click)="previousPage()">‹</button>
+        <button
+          *ngFor="let page of pageNumbers"
+          [class.active]="page === currentPage"
+          [attr.aria-current]="page === currentPage ? 'page' : null"
+          (click)="goToPage(page)">{{ page }}</button>
+        <button
+          aria-label="Next page"
+          [disabled]="currentPage >= pageNumbers.length"
+          (click)="nextPage()">›</button>
       </div>
     </div>
   </div>

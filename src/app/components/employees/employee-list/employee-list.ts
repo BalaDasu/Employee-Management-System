@@ -39,6 +39,42 @@ export class EmployeeList implements OnInit {
   //sorting
   sortDirection = true;
 
+  get paginatedEmployees(): any[] {
+    const startIndex = (this.currentPage - 1) * this.pageSize;
+    return this.filteredEmployees.slice(startIndex, startIndex + this.pageSize);
+  }
+
+  get pageNumbers(): number[] {
+    return Array.from(
+      { length: Math.ceil(this.filteredEmployees.length / this.pageSize) },
+      (_, index) => index + 1
+    );
+  }
+
+  get firstItemIndex(): number {
+    return this.filteredEmployees.length === 0
+      ? 0
+      : (this.currentPage - 1) * this.pageSize + 1;
+  }
+
+  get lastItemIndex(): number {
+    return Math.min(this.currentPage * this.pageSize, this.filteredEmployees.length);
+  }
+
+  goToPage(page: number): void {
+    if (page >= 1 && page <= this.pageNumbers.length) {
+      this.currentPage = page;
+    }
+  }
+
+  previousPage(): void {
+    this.goToPage(this.currentPage - 1);
+  }
+
+  nextPage(): void {
+    this.goToPage(this.currentPage + 1);
+  }
+
    filterEmployees() {
 
     this.filteredEmployees = this.employees.filter(emp => {
@@ -55,6 +91,7 @@ export class EmployeeList implements OnInit {
 
     return matchesSearch && matchesDept;
   });
+  this.currentPage = 1;
 }
 
   constructor(

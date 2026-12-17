@@ -89,6 +89,7 @@ tbody tr:hover { background: #fcfcff; }
   background: #fff; border-radius: 8px; cursor: pointer; margin-left: 4px;
 }
 .pagination button.active { background: #6c5ce7; color: #fff; border-color: #6c5ce7; }
+.pagination button:disabled { cursor: not-allowed; opacity: 0.5; }
 
 @media (max-width: 600px) {
   .header { flex-direction: column; align-items: flex-start; gap: 12px; }

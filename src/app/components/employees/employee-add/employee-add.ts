@@ -144,19 +144,16 @@ if (joiningDate > today) {
 
           this.toastr.success(
             'Employee Updated Successfully',
-            'Success',
-            { positionClass: 'toast-top-right', timeOut: 2000 }
-          );
-           this.employeeService.clearSelectedEmployee();
+            'Success'),
+            this.employeeService.clearSelectedEmployee();
+            
+            setTimeout(() => {
 
-          setTimeout(() => {
-
-          this.employeeService.triggerRefresh();
-          this.resetForm();
-           }, 1000);
-           this.router.navigate(['/list-employees']);
-           
-          },
+            this.employeeService.triggerRefresh();
+             this.resetForm();
+            this.router.navigate(['/list-employees']);
+          }, 500);
+        },
           
 
         error: (err) => {
