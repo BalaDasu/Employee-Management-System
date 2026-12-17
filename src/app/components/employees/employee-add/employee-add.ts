@@ -95,9 +95,8 @@ if (!emailPattern.test(this.employee.email)) {
   alert('Enter valid email');
   return;
 }
-if (String(this.employee.phone).length !== 10) {
-  console.log(this.employee.phone.length);
-  alert('Phone must be 10 digits');
+if (!/^\d{10}$/.test(String(this.employee.phone ?? ''))) {
+  alert('Phone must contain exactly 10 digits');
   return;
 }
 
@@ -200,6 +199,17 @@ if (joiningDate > today) {
 
     }
 
+  }
+
+  limitPhoneInput(event: Event): void {
+    const input = event.target;
+    if (!(input instanceof HTMLInputElement)) {
+      return;
+    }
+
+    const digits = input.value.replace(/\D/g, '').slice(0, 10);
+    input.value = digits;
+    this.employee.phone = digits;
   }
 
   // RESET FORM

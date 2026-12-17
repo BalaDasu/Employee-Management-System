@@ -35,8 +35,9 @@
 
       <div class="field">
         <label>Phone</label>
-        <input type="number" placeholder="+91 98765 43210"
-               [(ngModel)]="employee.phone" name="phone">
+        <input type="tel" inputmode="numeric" placeholder="Enter 10-digit mobile number"
+               maxlength="10" pattern="[0-9]{10}"
+               [(ngModel)]="employee.phone" name="phone" (input)="limitPhoneInput($event)">
       </div>
 
       <div class="field">
